@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { Room, RoomEvent } from "livekit-client";
 
 const TOKEN_ENDPOINT = import.meta.env.VITE_TOKEN_ENDPOINT;
+const CALLS_ENDPOINT = import.meta.env.VITE_CALLS_ENDPOINT;
 
 // A fresh id every single connect() call, NOT persisted across a refresh.
 // Room name is derived from this on the server (see /api/livekit_token), and
@@ -23,10 +24,45 @@ export const CallStatus = {
   ERROR: "error",
 };
 
+// Outcomes agent.py's db.py writes -- see backend/db.py's OUTCOMES.
+export const CallOutcome = {
+  CONTAINED: "contained",
+  ROUTED: "routed",
+  SAFEGUARDED: "safeguarded",
+  EMERGENCY: "emergency",
+  MISSED: "missed",
+};
+
+// agent.py's shutdown callback writes the final outcome to hospital.db
+// AFTER the room disconnects, not before -- so the very first lookup right
+// on RoomEvent.Disconnected can race a write that hasn't landed yet. A
+// handful of short retries covers that gap without a real polling loop.
+const OUTCOME_LOOKUP_RETRIES = 5;
+const OUTCOME_LOOKUP_DELAY_MS = 800;
+
+async function fetchCallOutcome(roomName) {
+  if (!CALLS_ENDPOINT || !roomName) return null;
+  for (let attempt = 0; attempt < OUTCOME_LOOKUP_RETRIES; attempt++) {
+    try {
+      const res = await fetch(`${CALLS_ENDPOINT}/${roomName}`);
+      if (res.ok) {
+        const call = await res.json();
+        if (call.outcome) return call;
+      }
+    } catch {
+      // Best-effort only -- a failed lookup just means no outcome badge shows.
+    }
+    await new Promise((resolve) => setTimeout(resolve, OUTCOME_LOOKUP_DELAY_MS));
+  }
+  return null;
+}
+
 /**
  * Owns the LiveKit Room lifecycle: fetching a token, connecting, publishing
  * the mic, attaching the agent's audio track, and surfacing transcript +
- * active-speaker state for the UI to render.
+ * active-speaker state for the UI to render. Also looks up the call's final
+ * outcome (contained/routed/safeguarded/emergency) once it ends, for the
+ * dashboard-lite badge on the call page.
  */
 export function useVoiceAgent() {
   const [status, setStatus] = useState(CallStatus.IDLE);
@@ -34,16 +70,19 @@ export function useVoiceAgent() {
   const [transcript, setTranscript] = useState([]);
   const [activeSpeaker, setActiveSpeaker] = useState(null); // "patient" | "agent" | null
   const [needsAudioUnlock, setNeedsAudioUnlock] = useState(false);
+  const [lastCallOutcome, setLastCallOutcome] = useState(null);
 
   const roomRef = useRef(null);
   const audioElRef = useRef(null);
   const pageHideHandlerRef = useRef(null);
+  const roomNameRef = useRef(null);
 
-  const connect = useCallback(async ({ sttProvider, ttsProvider } = {}) => {
+  const connect = useCallback(async ({ sttProvider, ttsProvider, language } = {}) => {
     setStatus(CallStatus.CONNECTING);
     setErrorMessage(null);
     setTranscript([]);
     setNeedsAudioUnlock(false);
+    setLastCallOutcome(null);
 
     try {
       const tokenUrl = new URL(TOKEN_ENDPOINT, window.location.origin);
@@ -53,9 +92,11 @@ export function useVoiceAgent() {
       // server falls back to its own env var default.
       if (sttProvider) tokenUrl.searchParams.set("stt_provider", sttProvider);
       if (ttsProvider) tokenUrl.searchParams.set("tts_provider", ttsProvider);
+      if (language) tokenUrl.searchParams.set("language", language);
       const res = await fetch(tokenUrl);
       if (!res.ok) throw new Error(`Token request failed (${res.status})`);
-      const { token, url } = await res.json();
+      const { token, url, room: roomName } = await res.json();
+      roomNameRef.current = roomName ?? null;
 
       const room = new Room();
       roomRef.current = room;
@@ -110,6 +151,13 @@ export function useVoiceAgent() {
         setStatus(CallStatus.IDLE);
         setActiveSpeaker(null);
         roomRef.current = null;
+
+        const endedRoomName = roomNameRef.current;
+        fetchCallOutcome(endedRoomName).then((call) => {
+          // Ignore a stale result from a call that already ended and was
+          // superseded by a newer connect() before this lookup resolved.
+          if (roomNameRef.current === endedRoomName) setLastCallOutcome(call);
+        });
       });
 
       await room.connect(url, token);
@@ -167,6 +215,7 @@ export function useVoiceAgent() {
     transcript,
     activeSpeaker,
     needsAudioUnlock,
+    lastCallOutcome,
     connect,
     disconnect,
     unlockAudio,

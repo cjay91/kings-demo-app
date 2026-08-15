@@ -39,6 +39,22 @@
   letter-spacing: -0.01em;
 }
 
+.header__nav-link {
+  font-family: var(--font-latin);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teal-700);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.header__nav-link:hover {
+  background: var(--teal-100);
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -75,6 +91,72 @@
   line-height: 1.6;
   max-width: 480px;
   margin-bottom: 40px;
+}
+
+/* ---------- Language select ---------- */
+
+.language-select {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.language-select__option {
+  font-family: var(--font-latin);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.language-select__option--active {
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+  color: white;
+}
+
+.language-select__option:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* ---------- Outcome badge ---------- */
+
+.outcome-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-latin);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+
+.outcome-badge__icon {
+  font-weight: 700;
+}
+
+.outcome-badge--good {
+  background: rgba(27, 150, 141, 0.15);
+  color: var(--teal-700);
+}
+
+.outcome-badge--neutral {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+}
+
+.outcome-badge--critical,
+.outcome-badge--warning {
+  background: rgba(240, 80, 63, 0.15);
+  color: var(--coral-600);
 }
 
 /* ---------- Call panel ---------- */
@@ -336,6 +418,152 @@
   font-size: 0.75rem;
   color: var(--ink-soft);
   opacity: 0.8;
+}
+
+/* ---------- Dashboard ---------- */
+
+.dash {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 8px 20px 60px;
+  font-family: var(--font-latin);
+}
+
+.dash__title {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.dash__subtitle {
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.dash__error {
+  color: var(--coral-600);
+  font-size: 0.9rem;
+}
+
+.dash__loading {
+  font-size: 0.9rem;
+}
+
+.dash__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 720px) {
+  .dash__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-tile-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-tile__icon {
+  font-size: 1.1rem;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--teal-100);
+  color: var(--teal-700);
+}
+
+.stat-tile--good .stat-tile__icon {
+  background: rgba(27, 150, 141, 0.18);
+  color: var(--teal-700);
+}
+
+.stat-tile--critical .stat-tile__icon,
+.stat-tile--warning .stat-tile__icon {
+  background: rgba(240, 80, 63, 0.15);
+  color: var(--coral-600);
+}
+
+.stat-tile__value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile__label {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.dash-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 18px 8px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.dash-panel__head h2 {
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.dash-panel__head p {
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.recent-calls-table-wrap {
+  overflow-x: auto;
+}
+
+.recent-calls-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.recent-calls-table th {
+  text-align: left;
+  color: var(--ink-soft);
+  font-weight: 600;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.recent-calls-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.recent-calls-table__empty {
+  color: var(--ink-soft);
+  text-align: center;
 }
 
 /* ---------- Debug panel (always visible, fixed to a page corner) ---------- */

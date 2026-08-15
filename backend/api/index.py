@@ -32,17 +32,19 @@ import os
 import re
 import uuid
 
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from livekit import api
 
+import db
 import provider_status
 
 CLIENT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 STT_PROVIDERS = {"azure", "chirp"}
 TTS_PROVIDERS = {"azure", "gemini", "elevenlabs"}
 LLM_PROVIDERS = {"gemini"}
+LANGUAGES = {"en", "si", "ta"}
 
 app = FastAPI()
 
@@ -87,7 +89,7 @@ INDEX_HTML = """<!doctype html>
       color: #1a1a1a;
     }
     h1 { font-size: 1.3rem; }
-    button {
+    button, select {
       font-size: 1rem;
       padding: 10px 20px;
       border-radius: 8px;
@@ -97,7 +99,7 @@ INDEX_HTML = """<!doctype html>
     }
     #connectBtn { background: #1a7f37; color: white; }
     #disconnectBtn { background: #b91c1c; color: white; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
     #status { margin: 16px 0; font-weight: 600; }
     #transcript {
       border: 1px solid #ddd;
@@ -113,9 +115,14 @@ INDEX_HTML = """<!doctype html>
   </style>
 </head>
 <body>
-  <h1>King's Hospital Voice Bot — Sample (Sinhala)</h1>
-  <p>Click connect, allow microphone access, then speak in Sinhala.</p>
+  <h1>King's Hospital Voice Bot — Sample</h1>
+  <p>Pick a language, click connect, allow microphone access, then speak.</p>
 
+  <select id="languageSelect">
+    <option value="en" selected>English</option>
+    <option value="si">Sinhala</option>
+    <option value="ta">Tamil</option>
+  </select>
   <button id="connectBtn">Connect</button>
   <button id="disconnectBtn" disabled>Disconnect</button>
 
@@ -132,6 +139,7 @@ INDEX_HTML = """<!doctype html>
       ? "http://localhost:8080/token"
       : "/api/livekit_token";
 
+    const languageSelect = document.getElementById("languageSelect");
     const connectBtn = document.getElementById("connectBtn");
     const disconnectBtn = document.getElementById("disconnectBtn");
     const statusEl = document.getElementById("status");
@@ -149,9 +157,12 @@ INDEX_HTML = """<!doctype html>
 
     async function connect() {
       connectBtn.disabled = true;
+      languageSelect.disabled = true;
       statusEl.textContent = "Requesting token...";
 
-      const res = await fetch(TOKEN_SERVER_URL);
+      const tokenUrl = new URL(TOKEN_SERVER_URL, window.location.origin);
+      tokenUrl.searchParams.set("language", languageSelect.value);
+      const res = await fetch(tokenUrl);
       const { token, url } = await res.json();
 
       room = new LivekitClient.Room();
@@ -174,13 +185,14 @@ INDEX_HTML = """<!doctype html>
       room.on(LivekitClient.RoomEvent.Disconnected, () => {
         statusEl.textContent = "Disconnected";
         connectBtn.disabled = false;
+        languageSelect.disabled = false;
         disconnectBtn.disabled = true;
       });
 
       await room.connect(url, token);
       await room.localParticipant.setMicrophoneEnabled(true);
 
-      statusEl.textContent = "Connected — speak in Sinhala";
+      statusEl.textContent = "Connected — speak now";
       disconnectBtn.disabled = false;
     }
 
@@ -194,6 +206,7 @@ INDEX_HTML = """<!doctype html>
     connectBtn.addEventListener("click", () => connect().catch((e) => {
       statusEl.textContent = "Error: " + e.message;
       connectBtn.disabled = false;
+      languageSelect.disabled = false;
     }));
     disconnectBtn.addEventListener("click", disconnect);
   </script>
@@ -212,6 +225,7 @@ def get_token(
     client_id: str | None = Query(default=None),
     stt_provider: str | None = Query(default=None),
     tts_provider: str | None = Query(default=None),
+    language: str | None = Query(default=None),
 ):
     # client_id is a fresh id the frontend generates on every connect() call
     # (see useVoiceAgent.js) -- used to derive both the identity and the
@@ -237,6 +251,8 @@ def get_token(
         metadata["stt_provider"] = stt_provider
     if tts_provider in TTS_PROVIDERS:
         metadata["tts_provider"] = tts_provider
+    if language in LANGUAGES:
+        metadata["language"] = language
 
     access_token = (
         api.AccessToken(os.environ["LIVEKIT_API_KEY"], os.environ["LIVEKIT_API_SECRET"])
@@ -263,4 +279,33 @@ def get_provider_status():
         "stt": {p: provider_status.check("stt", p) for p in sorted(STT_PROVIDERS)},
         "tts": {p: provider_status.check("tts", p) for p in sorted(TTS_PROVIDERS)},
         "llm": {p: provider_status.check("llm", p) for p in sorted(LLM_PROVIDERS)},
+    }
+
+
+@app.get("/api/calls/{call_id}")
+def get_call(call_id: str):
+    """Mirrors token_server.py's /calls/{call_id} -- see there for what
+    it's for. NOTE: on a real deployment this reads whatever hospital.db
+    happens to exist on THIS Vercel function's own ephemeral filesystem,
+    which is NOT the same file agent.py writes to on LiveKit Cloud Agents
+    (separate infrastructure, no shared disk) -- see db.py and README's
+    "Known risks" for why the live dashboard is a local-dev-only feature
+    as shipped, not something this endpoint magically fixes in production."""
+    call = db.get_call(call_id)
+    if call is None:
+        raise HTTPException(status_code=404, detail="call not found")
+    return call
+
+
+@app.get("/api/dashboard/summary")
+def dashboard_summary():
+    """Mirrors token_server.py's /dashboard/summary -- see get_call()'s
+    docstring above for the same production caveat."""
+    return {
+        "call_volumes_by_hour": db.call_volumes_by_hour(),
+        "language_mix": db.language_mix(),
+        "intent_distribution": db.intent_distribution(),
+        "outcome_summary": db.outcome_summary(),
+        "missed_calls_by_hour": db.missed_calls_by_hour(),
+        "recent_calls": db.recent_calls(),
     }

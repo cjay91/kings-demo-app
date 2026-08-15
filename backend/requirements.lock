@@ -5,3 +5,4 @@ livekit-plugins-openai==1.6.5
 livekit-plugins-elevenlabs==1.6.5
 python-dotenv==1.2.2
 rapidfuzz==3.14.5
+google-genai==2.18.0

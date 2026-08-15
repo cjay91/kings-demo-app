@@ -16,9 +16,10 @@ npm run dev
 ```
 
 Opens on `http://localhost:5173`. By default (`.env.development`) it calls
-`http://localhost:8080/token` — run the root project's `token_server.py`
-alongside this for a fully local setup, or just point
-`VITE_TOKEN_ENDPOINT` at the deployed API instead.
+`http://localhost:8080/...` — run `backend/token_server.py` alongside this
+for a fully local setup, or just point the `VITE_*` endpoint vars at the
+deployed API instead. `recharts` 3.x needs a `react-is` peer override for
+React 19 (already set in `package.json`'s `"overrides"`).
 
 ## Build
 
@@ -41,8 +42,17 @@ Outputs to `dist/`.
 
 | Path | Purpose |
 |---|---|
-| `src/hooks/useVoiceAgent.js` | LiveKit Room lifecycle: token fetch, connect, mic publish, transcript + active-speaker state |
+| `src/App.jsx` | Router shell — `/` (CallPage) and `/dashboard` (Dashboard) |
+| `src/pages/CallPage.jsx` | The call UI: language select, call button, transcript, outcome badge |
+| `src/pages/Dashboard.jsx` | The analytics dashboard — stat tiles + charts, polling the backend's dashboard-summary endpoint |
+| `src/hooks/useVoiceAgent.js` | LiveKit Room lifecycle: token fetch, connect, mic publish, transcript + active-speaker state, post-call outcome lookup |
+| `src/hooks/useDashboardData.js` | Polls the dashboard-summary endpoint every 5s |
+| `src/hooks/useColorScheme.js` | Light/dark detection for chart colors (recharts needs concrete hex, not CSS vars) |
+| `src/lib/vizPalette.js` | Chart color tokens — the dataviz skill's pre-validated (CVD-safe) reference palette |
+| `src/components/LanguageSelect.jsx` | EN/SI/TA picker shown before connecting |
+| `src/components/OutcomeBadge.jsx` | Shows the call's final outcome (contained/routed/safeguarded/emergency/missed) once logged |
 | `src/components/CallButton.jsx` | Big connect/disconnect button, states for idle/connecting/connected |
-| `src/components/StatusPill.jsx` | Connection status + who's currently speaking |
-| `src/components/Transcript.jsx` | Scrolling conversation view |
-| `src/App.jsx` / `src/App.css` | Page layout and all styling |
+| `src/components/StatusPill.jsx` | Connection status + who's currently speaking, per selected language |
+| `src/components/Transcript.jsx` | Scrolling conversation view, per selected language |
+| `src/components/Dashboard/StatTile.jsx` | KPI-row tile used on the dashboard |
+| `src/App.css` | All styling for both pages |

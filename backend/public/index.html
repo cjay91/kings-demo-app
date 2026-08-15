@@ -13,7 +13,7 @@
       color: #1a1a1a;
     }
     h1 { font-size: 1.3rem; }
-    button {
+    button, select {
       font-size: 1rem;
       padding: 10px 20px;
       border-radius: 8px;
@@ -23,7 +23,7 @@
     }
     #connectBtn { background: #1a7f37; color: white; }
     #disconnectBtn { background: #b91c1c; color: white; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:disabled, select:disabled { opacity: 0.5; cursor: not-allowed; }
     #status { margin: 16px 0; font-weight: 600; }
     #transcript {
       border: 1px solid #ddd;
@@ -39,9 +39,14 @@
   </style>
 </head>
 <body>
-  <h1>King's Hospital Voice Bot — Sample (Sinhala)</h1>
-  <p>Click connect, allow microphone access, then speak in Sinhala.</p>
+  <h1>King's Hospital Voice Bot — Sample</h1>
+  <p>Pick a language, click connect, allow microphone access, then speak.</p>
 
+  <select id="languageSelect">
+    <option value="en" selected>English</option>
+    <option value="si">Sinhala</option>
+    <option value="ta">Tamil</option>
+  </select>
   <button id="connectBtn">Connect</button>
   <button id="disconnectBtn" disabled>Disconnect</button>
 
@@ -58,6 +63,7 @@
       ? "http://localhost:8080/token"
       : "/api/livekit_token";
 
+    const languageSelect = document.getElementById("languageSelect");
     const connectBtn = document.getElementById("connectBtn");
     const disconnectBtn = document.getElementById("disconnectBtn");
     const statusEl = document.getElementById("status");
@@ -75,9 +81,12 @@
 
     async function connect() {
       connectBtn.disabled = true;
+      languageSelect.disabled = true;
       statusEl.textContent = "Requesting token...";
 
-      const res = await fetch(TOKEN_SERVER_URL);
+      const tokenUrl = new URL(TOKEN_SERVER_URL, window.location.origin);
+      tokenUrl.searchParams.set("language", languageSelect.value);
+      const res = await fetch(tokenUrl);
       const { token, url } = await res.json();
 
       room = new LivekitClient.Room();
@@ -100,13 +109,14 @@
       room.on(LivekitClient.RoomEvent.Disconnected, () => {
         statusEl.textContent = "Disconnected";
         connectBtn.disabled = false;
+        languageSelect.disabled = false;
         disconnectBtn.disabled = true;
       });
 
       await room.connect(url, token);
       await room.localParticipant.setMicrophoneEnabled(true);
 
-      statusEl.textContent = "Connected — speak in Sinhala";
+      statusEl.textContent = "Connected — speak now";
       disconnectBtn.disabled = false;
     }
 
@@ -120,6 +130,7 @@
     connectBtn.addEventListener("click", () => connect().catch((e) => {
       statusEl.textContent = "Error: " + e.message;
       connectBtn.disabled = false;
+      languageSelect.disabled = false;
     }));
     disconnectBtn.addEventListener("click", disconnect);
   </script>

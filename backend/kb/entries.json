@@ -1,0 +1,182 @@
+[
+  {
+    "id": "visiting_hours",
+    "category": "facilities",
+    "text": {
+      "en": "General ward visiting hours are 4:00 PM to 6:00 PM daily. ICU visiting is restricted to one visitor at a time, 5:00 PM to 5:30 PM, on the treating doctor's approval.",
+      "si": "සාමාන්‍ය වාට්ටු නැරඹීමේ වේලාව දිනපතා සවස 4:00 සිට 6:00 දක්වා. ICU නැරඹීම වෛද්‍යවරයාගේ අනුමැතිය මත, සවස 5:00 සිට 5:30 දක්වා, එක් අමුත්තෙකුට පමණි.",
+      "ta": "பொது வார்டு பார்வையாளர் நேரம் தினமும் மாலை 4:00 முதல் 6:00 வரை. ICU பார்வை சிகிச்சை மருத்துவரின் அனுமதியுடன், மாலை 5:00 முதல் 5:30 வரை, ஒரு நேரத்தில் ஒரு பார்வையாளர் மட்டும்."
+    }
+  },
+  {
+    "id": "opd_hours",
+    "category": "facilities",
+    "text": {
+      "en": "The Outpatient Department (OPD) is open Monday to Saturday, 7:00 AM to 8:00 PM, and Sunday 8:00 AM to 1:00 PM for walk-in general consultations.",
+      "si": "බාහිර රෝගී අංශය (OPD) සඳුදා සිට සෙනසුරාදා දක්වා පෙරවරු 7:00 සිට රාත්‍රී 8:00 දක්වාත්, ඉරිදා පෙරවරු 8:00 සිට දහවල් 1:00 දක්වාත් සාමාන්‍ය පරීක්ෂණ සඳහා විවෘතව පවතී.",
+      "ta": "வெளிநோயாளர் பிரிவு (OPD) திங்கள் முதல் சனிக்கிழமை வரை காலை 7:00 முதல் இரவு 8:00 வரையும், ஞாயிற்றுக்கிழமை காலை 8:00 முதல் மதியம் 1:00 வரையும் பொது ஆலோசனைகளுக்காக திறந்திருக்கும்."
+    }
+  },
+  {
+    "id": "parking",
+    "category": "facilities",
+    "text": {
+      "en": "Patient and visitor parking is available in the multi-storey car park at the rear entrance on Hospital Road. The first hour is free with a validated ticket from the OPD counter.",
+      "si": "රෝගී සහ අමුත්තන් සඳහා වාහන නැවැත්වීම Hospital Road පිටුපස දොරටුවේ බහු මට්ටමේ වාහන නැවතුම්හලේ ලබා ගත හැක. OPD කවුළුවෙන් තහවුරු කළ ටිකට් එකක් සමඟ පළමු පැය නොමිලේ.",
+      "ta": "நோயாளர் மற்றும் பார்வையாளர் வாகன நிறுத்தம் Hospital Road பின்புற நுழைவாயிலில் உள்ள பல அடுக்கு வாகன நிறுத்தலகத்தில் கிடைக்கும். OPD கவுன்டரில் சரிபார்க்கப்பட்ட டிக்கெட்டுடன் முதல் மணி நேரம் இலவசம்."
+    }
+  },
+  {
+    "id": "directions_public_transport",
+    "category": "facilities",
+    "text": {
+      "en": "Kings Hospital Colombo is on Hospital Road, a short walk from the nearest bus halt served by routes 100, 101 and 138. A three-wheeler/taxi stand is directly outside the main entrance.",
+      "si": "Kings Hospital Colombo Hospital Road හි පිහිටා ඇති අතර, 100, 101, 138 මාර්ග බස් නැවතුම්පොළට ඉතා ආසන්නයේය. ප්‍රධාන දොරටුව ඉදිරිපිටම ත්‍රිරෝද රථ නැවතුම්පොළක් ඇත.",
+      "ta": "Kings Hospital Colombo Hospital Road-இல் அமைந்துள்ளது, 100, 101, 138 வழித்தட பேருந்து நிலையத்திற்கு அருகில் உள்ளது. முதன்மை நுழைவாயிலுக்கு வெளியே நேரடியாக முச்சக்கர வண்டி நிலையம் உள்ளது."
+    }
+  },
+  {
+    "id": "wifi",
+    "category": "facilities",
+    "text": {
+      "en": "Free patient Wi-Fi (\"KingsHospital-Guest\") is available in the OPD waiting area and general wards. Ask any nursing station for the current daily access code.",
+      "si": "OPD රැඳී සිටින ප්‍රදේශයේ සහ සාමාන්‍ය වාට්ටුවල නොමිලේ රෝගී Wi-Fi (\"KingsHospital-Guest\") ලබා ගත හැක. දින‍ය‍ට අදාළ access code සඳහා ඕනෑම හෙදි මධ්‍යස්ථානයකින් විමසන්න.",
+      "ta": "OPD காத்திருப்பு பகுதியிலும் பொது வார்டுகளிலும் இலவச நோயாளர் Wi-Fi (\"KingsHospital-Guest\") கிடைக்கும். அன்றைய அணுகல் குறியீட்டிற்கு எந்த நர்சிங் நிலையத்திடமும் கேளுங்கள்."
+    }
+  },
+  {
+    "id": "mask_policy",
+    "category": "policy",
+    "text": {
+      "en": "Masks are not mandatory hospital-wide but are strongly recommended in the OPD, wards and any area with a posted respiratory-precaution notice. Masks remain compulsory for visitors entering the ICU and neonatal unit.",
+      "si": "රෝහල පුරා මුඛ ආවරණ අනිවාර්ය නොවේ, නමුත් OPD, වාට්ටු සහ ශ්වාසාශ්‍රිත පූර්වාරක්ෂක දැන්වීමක් ඇති ඕනෑම ස්ථානයක ඒවා දැඩි ලෙස නිර්දේශ කරනු ලැබේ. ICU සහ අලුත උපන් ඒකකයට පිවිසෙන අමුත්තන් සඳහා මුඛ ආවරණ අනිවාර්යයෙන්ම අවශ්‍යය.",
+      "ta": "மருத்துவமனை முழுவதும் முகக்கவசம் கட்டாயமில்லை, ஆனால் OPD, வார்டுகள் மற்றும் சுவாச முன்னெச்சரிக்கை அறிவிப்பு உள்ள எந்த பகுதியிலும் இது கடுமையாக பரிந்துரைக்கப்படுகிறது. ICU மற்றும் புதிதாகப் பிறந்த குழந்தைகள் பிரிவுக்குள் நுழையும் பார்வையாளர்களுக்கு முகக்கவசம் தொடர்ந்து கட்டாயமாகும்."
+    }
+  },
+  {
+    "id": "billing_insurance_general",
+    "category": "billing",
+    "text": {
+      "en": "Kings Hospital accepts cash, card, and direct billing with most major local and international insurance providers. Bring your insurance card and NIC/passport to the billing counter before admission for pre-authorisation.",
+      "si": "Kings Hospital මුදල්, කාඩ්පත් සහ බොහෝ ප්‍රධාන දේශීය හා ජාත්‍යන්තර රක්ෂණ සමාගම් සමඟ සෘජු බිල් පත් ගෙවීම් පිළිගනී. ඇතුළත් වීමට පෙර පූර්ව අනුමැතිය සඳහා ඔබේ රක්ෂණ කාඩ්පත සහ ජා.හැ.ප./ගමන් බලපත්‍රය බිල්පත් කවුළුවට රැගෙන එන්න.",
+      "ta": "Kings Hospital பணம், அட்டை, மற்றும் பெரும்பாலான உள்நாட்டு மற்றும் சர்வதேச காப்பீட்டு நிறுவனங்களுடன் நேரடி பில்லிங்கை ஏற்றுக்கொள்கிறது. அனுமதிக்கு முன் முன் அங்கீகாரத்திற்காக உங்கள் காப்பீட்டு அட்டையையும் தேசிய அடையாள அட்டை/பாஸ்போர்ட்டையும் பில்லிங் கவுன்டருக்கு கொண்டு வாருங்கள்."
+    }
+  },
+  {
+    "id": "lab_reports_collection",
+    "category": "services",
+    "text": {
+      "en": "Routine lab reports are ready for collection within 24 hours from the Laboratory counter (Ground Floor), Monday to Saturday, 8:00 AM to 6:00 PM. Bring your receipt or patient ID.",
+      "si": "සාමාන්‍ය රසායනාගාර වාර්තා පැය 24කින් රසායනාගාර කවුළුවෙන් (බිම් මට්ටම) ලබා ගත හැක, සඳුදා සිට සෙනසුරාදා දක්වා පෙරවරු 8:00 සිට සවස 6:00 දක්වා. ඔබේ බිල්පත හෝ රෝගී හැඳුනුම්පත රැගෙන එන්න.",
+      "ta": "வழக்கமான ஆய்வக அறிக்கைகள் 24 மணி நேரத்திற்குள் ஆய்வகக் கவுன்டரில் (தள மட்டம்) பெறத் தயாராக இருக்கும், திங்கள் முதல் சனிக்கிழமை வரை காலை 8:00 முதல் மாலை 6:00 வரை. உங்கள் ரசீது அல்லது நோயாளர் அடையாள அட்டையை கொண்டு வாருங்கள்."
+    }
+  },
+  {
+    "id": "pharmacy_hours",
+    "category": "facilities",
+    "text": {
+      "en": "The 24-hour outpatient pharmacy is on the Ground Floor, near the main entrance, and dispenses both hospital prescriptions and walk-in prescriptions from outside doctors.",
+      "si": "පැය 24 පුරා විවෘත බාහිර රෝගී ඖෂධාගාරය ප්‍රධාන දොරටුව අසල, බිම් මට්ටමේ පිහිටා ඇති අතර, රෝහලේ බෙහෙත් වට්ටෝරු මෙන්ම බාහිර වෛද්‍යවරුන්ගේ බෙහෙත් වට්ටෝරුද නිකුත් කරයි.",
+      "ta": "24 மணி நேர வெளிநோயாளர் மருந்தகம் முதன்மை நுழைவாயிலுக்கு அருகில், தள மட்டத்தில் அமைந்துள்ளது, மருத்துவமனை மற்றும் வெளிப்புற மருத்துவர்களின் மருந்துச்சீட்டுகளை வழங்குகிறது."
+    }
+  },
+  {
+    "id": "cafeteria",
+    "category": "facilities",
+    "text": {
+      "en": "The visitor cafeteria on the 2nd floor is open 6:00 AM to 9:00 PM daily, serving breakfast, lunch, dinner and a range of hot and cold beverages.",
+      "si": "දෙවන මාලයේ පිහිටි අමුත්තන් සඳහා ආපනශාලාව දිනපතා පෙරවරු 6:00 සිට රාත්‍රී 9:00 දක්වා විවෘතව පවතී, උදෑසන ආහාරය, දිවා ආහාරය, රාත්‍රී ආහාරය සහ උණුසුම්/සිසිල් පාන වර්ග රැසක් සපයයි.",
+      "ta": "2ஆம் மாடியில் உள்ள பார்வையாளர் உணவகம் தினமும் காலை 6:00 முதல் இரவு 9:00 வரை திறந்திருக்கும், காலை உணவு, மதிய உணவு, இரவு உணவு மற்றும் பல சூடான/குளிர்ந்த பானங்களை வழங்குகிறது."
+    }
+  },
+  {
+    "id": "admission_process_general",
+    "category": "process",
+    "text": {
+      "en": "For a planned admission, bring your doctor's admission letter, NIC/passport, and insurance details (if any) to the Admissions counter (Ground Floor) any time from 8:00 AM to 8:00 PM.",
+      "si": "සැලසුම්කළ ඇතුළත් වීමක් සඳහා, ඔබේ වෛද්‍යවරයාගේ ඇතුළත් වීමේ ලිපිය, ජා.හැ.ප./ගමන් බලපත්‍රය, සහ රක්ෂණ විස්තර (ඇත්නම්) ඇතුළත් වීමේ කවුළුවට (බිම් මට්ටම) පෙරවරු 8:00 සිට රාත්‍රී 8:00 දක්වා ඕනෑම වේලාවක රැගෙන එන්න.",
+      "ta": "திட்டமிடப்பட்ட அனுமதிக்கு, உங்கள் மருத்துவரின் அனுமதி கடிதம், தேசிய அடையாள அட்டை/பாஸ்போர்ட், மற்றும் காப்பீட்டு விவரங்களை (இருந்தால்) அனுமதி கவுன்டருக்கு (தள மட்டம்) காலை 8:00 முதல் இரவு 8:00 வரை எந்த நேரத்திலும் கொண்டு வாருங்கள்."
+    }
+  },
+  {
+    "id": "discharge_process_general",
+    "category": "process",
+    "text": {
+      "en": "Discharge paperwork is usually completed by the ward within 2-3 hours of the doctor's discharge order. Please settle the final bill at the Billing counter before leaving with your belongings.",
+      "si": "වෛද්‍යවරයාගේ පිටව යාමේ නියෝගයෙන් පසු පැය 2-3 ක් තුළ වාට්ටුව මගින් සාමාන්‍යයෙන් පිටව යාමේ ලේඛන සම්පූර්ණ කරනු ලැබේ. ඔබේ බඩු බාහිරාදිය සමඟ පිටව යාමට පෙර බිල්පත් කවුළුවේදී අවසාන බිල්පත ගෙවා අවසන් කරන්න.",
+      "ta": "மருத்துவரின் வெளியேற்ற உத்தரவுக்குப் பிறகு பொதுவாக வார்டு 2-3 மணி நேரத்திற்குள் வெளியேற்ற ஆவணங்களை முடிக்கும். உங்கள் பொருட்களுடன் வெளியேறும் முன் பில்லிங் கவுன்டரில் இறுதி பில்லைச் செலுத்தவும்."
+    }
+  },
+  {
+    "id": "medical_certificate",
+    "category": "services",
+    "text": {
+      "en": "Medical certificates and reports can be requested from the Medical Records counter (Ground Floor), Monday to Friday 9:00 AM to 4:00 PM. Most requests are ready within 3 working days for a small administrative fee.",
+      "si": "වෛද්‍ය සහතික සහ වාර්තා වෛද්‍ය වාර්තා කවුළුවෙන් (බිම් මට්ටම) ඉල්ලා සිටිය හැක, සඳුදා සිට සිකුරාදා දක්වා පෙරවරු 9:00 සිට සවස 4:00 දක්වා. බොහෝ ඉල්ලීම් සුළු පරිපාලන ගාස්තුවක් සමඟ වැඩ කරන දින 3ක් තුළ සූදානම් වේ.",
+      "ta": "மருத்துவ சான்றிதழ்கள் மற்றும் அறிக்கைகளை மருத்துவ பதிவுகள் கவுன்டரில் (தள மட்டம்) கோரலாம், திங்கள் முதல் வெள்ளி வரை காலை 9:00 முதல் மாலை 4:00 வரை. பெரும்பாலான கோரிக்கைகள் ஒரு சிறிய நிர்வாகக் கட்டணத்துடன் 3 வேலை நாட்களுக்குள் தயாராகும்."
+    }
+  },
+  {
+    "id": "ambulance_service",
+    "category": "services",
+    "text": {
+      "en": "Kings Hospital operates a 24-hour ambulance service for transfers and emergencies. Call the main hotline and ask for \"ambulance\" to be connected to dispatch. For a life-threatening emergency right now, hang up and dial 1990.",
+      "si": "Kings Hospital හි රෝගී මාරු කිරීම් සහ හදිසි අවස්ථා සඳහා පැය 24ක ගිලන් රථ සේවාවක් ක්‍රියාත්මක වේ. ප්‍රධාන hotline අමතා \"ambulance\" ලෙස ඉල්ලා dispatch වෙත සම්බන්ධ වන්න. දැනට ජීවිතයට තර්ජනයක් ඇති හදිසි අවස්ථාවක් නම්, දුරකථනය තැබා 1990 අමතන්න.",
+      "ta": "Kings Hospital மாற்றங்கள் மற்றும் அவசரகாலங்களுக்காக 24 மணி நேர ஆம்புலன்ஸ் சேவையை இயக்குகிறது. முதன்மை hotline-ஐ அழைத்து \"ambulance\" எனக் கேட்டு dispatch-உடன் இணைக்கப்படுங்கள். இப்போது உயிருக்கு ஆபத்தான அவசரநிலை என்றால், தொலைபேசியை வைத்து 1990-ஐ அழைக்கவும்."
+    }
+  },
+  {
+    "id": "blood_donation",
+    "category": "services",
+    "text": {
+      "en": "The Blood Donation Centre is on the 1st floor and accepts walk-in donors Monday to Saturday, 9:00 AM to 3:00 PM. Donors should be 18-60 years old, in general good health, and have eaten before donating.",
+      "si": "රුධිර දායක මධ්‍යස්ථානය 1වන මාලයේ පිහිටා ඇති අතර, සඳුදා සිට සෙනසුරාදා දක්වා පෙරවරු 9:00 සිට දහවල් 3:00 දක්වා දායකයින් පිළිගනී. දායකයින් වයස අවුරුදු 18-60 අතර විය යුතුය, සාමාන්‍ය සෞඛ්‍ය තත්ත්වයෙන් සිටිය යුතුය, දායක වීමට පෙර ආහාර ගෙන තිබිය යුතුය.",
+      "ta": "இரத்த தான மையம் 1ஆம் மாடியில் அமைந்துள்ளது, திங்கள் முதல் சனிக்கிழமை வரை காலை 9:00 முதல் மதியம் 3:00 வரை நேரடி நன்கொடையாளர்களை ஏற்றுக்கொள்கிறது. நன்கொடையாளர்கள் 18-60 வயதுக்கு இடையில் இருக்க வேண்டும், நல்ல உடல்நிலையில் இருக்க வேண்டும், நன்கொடை அளிக்கும் முன் உணவு உட்கொண்டிருக்க வேண்டும்."
+    }
+  },
+  {
+    "id": "complaints_feedback",
+    "category": "services",
+    "text": {
+      "en": "Feedback or complaints can be left at the Patient Relations desk (Ground Floor), via the suggestion boxes on every floor, or by asking any staff member for a feedback form. All complaints are reviewed within 5 working days.",
+      "si": "ප්‍රතිචාර හෝ පැමිණිලි රෝගී සබඳතා මධ්‍යස්ථානයේ (බිම් මට්ටම), සෑම මාලයකම ඇති යෝජනා පෙට්ටිවල, හෝ ඕනෑම කාර්ය මණ්ඩල සාමාජිකයෙකුගෙන් ප්‍රතිචාර පත්‍රයක් ඉල්ලා ලබා දිය හැක. සියලුම පැමිණිලි වැඩ කරන දින 5ක් තුළ සමාලෝචනය කරනු ලැබේ.",
+      "ta": "கருத்துக்கள் அல்லது புகார்களை நோயாளர் தொடர்பு மேசையில் (தள மட்டம்), ஒவ்வொரு மாடியிலும் உள்ள ஆலோசனை பெட்டிகளில், அல்லது எந்த ஊழியரிடமும் கருத்துப் படிவம் கேட்டு விடலாம். அனைத்து புகார்களும் 5 வேலை நாட்களுக்குள் மதிப்பாய்வு செய்யப்படும்."
+    }
+  },
+  {
+    "id": "international_patients_desk",
+    "category": "services",
+    "text": {
+      "en": "The International Patients Desk (Ground Floor, near the main entrance) assists overseas visitors with appointment coordination, insurance liaison, airport transfers, and interpreter arrangements.",
+      "si": "ජාත්‍යන්තර රෝගී මධ්‍යස්ථානය (බිම් මට්ටම, ප්‍රධාන දොරටුව අසල) විදේශීය අමුත්තන්ට හමුවීම් සම්බන්ධීකරණය, රක්ෂණ සම්බන්ධතා, ගුවන්තොටුපොළ මාරු කිරීම් සහ භාෂා පරිවර්තක සැලසුම් සඳහා සහාය වේ.",
+      "ta": "சர்வதேச நோயாளர் மேசை (தள மட்டம், முதன்மை நுழைவாயிலுக்கு அருகில்) வெளிநாட்டு பார்வையாளர்களுக்கு நேரம் ஒருங்கிணைப்பு, காப்பீட்டு தொடர்பு, விமான நிலைய போக்குவரத்து, மற்றும் மொழிபெயர்ப்பாளர் ஏற்பாடுகளில் உதவுகிறது."
+    }
+  },
+  {
+    "id": "patient_information_counter",
+    "category": "facilities",
+    "text": {
+      "en": "The Patient Information counter, just inside the main entrance, can tell you a patient's ward and room number (with the patient's or family's consent) and give general wayfinding directions around the hospital.",
+      "si": "ප්‍රධාන දොරටුවෙන් ඇතුළට වූ විගසම ඇති රෝගී තොරතුරු කවුළුවෙන් රෝගියෙකුගේ වාට්ටුව සහ කාමර අංකය (රෝගියාගේ හෝ පවුලේ අනුමැතිය ඇතිව) සහ රෝහල පුරා ගමන් මාර්ග පිළිබඳ සාමාන්‍ය තොරතුරු ලබා ගත හැක.",
+      "ta": "முதன்மை நுழைவாயிலுக்கு உள்ளேயே உள்ள நோயாளர் தகவல் கவுன்டரில், ஒரு நோயாளியின் வார்டு மற்றும் அறை எண்ணை (நோயாளி அல்லது குடும்பத்தினரின் ஒப்புதலுடன்) அறிந்து கொள்ளலாம், மேலும் மருத்துவமனை முழுவதும் செல்லும் வழி பற்றிய பொதுவான தகவலைப் பெறலாம்."
+    }
+  },
+  {
+    "id": "how_channelling_works",
+    "category": "process",
+    "text": {
+      "en": "Doctor appointments (channelling) can be booked online through the hospital's e-Channelling website, in person at the Channelling counter (Ground Floor), or by phone. This assistant can't make or check a booking itself, but can transfer your call to the right desk.",
+      "si": "වෛද්‍ය හමුවීම් (channelling) රෝහලේ e-Channelling වෙබ් අඩවිය හරහා අන්තර්ජාලයෙන්, Channelling කවුළුවෙන් (බිම් මට්ටම) පෞද්ගලිකව, හෝ දුරකථනයෙන් වෙන් කර ගත හැක. මෙම නියෝජිතයාට වෙන් කිරීමක් සිදු කිරීමට හෝ පරීක්ෂා කිරීමට නොහැකි නමුත්, ඔබේ ඇමතුම නිවැරදි කවුළුවට මාරු කළ හැක.",
+      "ta": "மருத்துவர் நேரங்களை (channelling) மருத்துவமனையின் e-Channelling இணையதளம் மூலம் ஆன்லைனில், Channelling கவுன்டரில் (தள மட்டம்) நேரடியாக, அல்லது தொலைபேசி மூலம் பதிவு செய்யலாம். இந்த உதவியாளர் நேரம் பதிவு செய்யவோ சரிபார்க்கவோ முடியாது, ஆனால் உங்கள் அழைப்பை சரியான கவுன்டருக்கு மாற்றலாம்."
+    }
+  },
+  {
+    "id": "emergency_contact_number",
+    "category": "policy",
+    "text": {
+      "en": "The hospital's 24-hour Emergency Department can be reached directly, and for a life-threatening emergency anywhere you should dial 1990 (Suwa Seriya) for free ambulance dispatch.",
+      "si": "රෝහලේ පැය 24 හදිසි අනතුරු අංශයට කෙළින්ම සම්බන්ධ විය හැක, සහ ඕනෑම තැනක ජීවිතයට තර්ජනයක් ඇති හදිසි අවස්ථාවක් සඳහා නොමිලේ ගිලන් රථ සේවාව සඳහා 1990 (සුව සැරිය) අමතන්න.",
+      "ta": "மருத்துவமனையின் 24 மணி நேர அவசர சிகிச்சைப் பிரிவை நேரடியாக தொடர்பு கொள்ளலாம், மேலும் எங்கிருந்தும் உயிருக்கு ஆபத்தான அவசரநிலைக்கு இலவச ஆம்புலன்ஸ் அனுப்புவதற்கு 1990 (சுவ சேரிய) ஐ அழைக்கவும்."
+    }
+  }
+]
